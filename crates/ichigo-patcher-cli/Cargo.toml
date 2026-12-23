@@ -1,0 +1,18 @@
+[package]
+name = "ichigo-patcher-cli"
+description = "Command line front-end for ichigo-patcher"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ichigo-patcher"
+path = "src/main.rs"
+
+[dependencies]
+ichigo-patcher = { path = "../ichigo-patcher", default-features = false, features = ["full"] }
+
+[lints.rust]
+unsafe_code = "forbid"

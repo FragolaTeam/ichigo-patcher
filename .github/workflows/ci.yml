@@ -1,0 +1,31 @@
+# CI for ichigo-patcher. Everything CI verifies lives in build-aux/check.sh, so a green local run
+# means a green CI (rule `ci-entrypoint`).
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # A branch of this repository is already checked by its `push` run; `pull_request` only covers forks.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    # The compiler version must equal rust-toolchain.toml and rust-version (rule `toolchain-sync`).
+    container: rust:1.88.0
+    timeout-minutes: 60
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install clippy, rustfmt and python3
+        run: |
+          rustup component add clippy rustfmt
+          apt-get update && apt-get install -y --no-install-recommends python3
+      # Only `target/`: check-contracts.py walks the repository tree and must not see a registry inside it.
+      - uses: actions/cache@v6
+        with:
+          path: target/
+          key: target-${{ hashFiles('Cargo.lock') }}
+      - run: ./build-aux/check.sh full

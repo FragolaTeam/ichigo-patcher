@@ -1,0 +1,12 @@
+pub(crate) mod binary;
+pub(crate) mod checksum;
+pub(crate) mod compression;
+#[cfg(feature = "krdiff-create")]
+pub(crate) mod create;
+pub(crate) mod diff_info;
+pub(crate) mod fadler_tables;
+pub(crate) mod header;
+pub(crate) mod mt;
+pub(crate) mod patch;
+pub(crate) mod types;
+pub(crate) mod window_info;

@@ -1,0 +1,60 @@
+# Public surface of the API types (generated: python3 build-aux/check-contracts.py --bless-api).
+# Checked by the public-api-snapshot rule. A diff here is an API change: review it as one.
+enum DiffFormat
+enum Error [non_exhaustive]
+field DiffInfo.checksum: String
+field DiffInfo.compression: String
+field DiffInfo.cover_count: u64
+field DiffInfo.format: DiffFormat
+field DiffInfo.is_directory: bool
+field DiffInfo.new_file_count: Option<u64>
+field DiffInfo.new_size: u64
+field DiffInfo.old_file_count: Option<u64>
+field DiffInfo.old_size: u64
+field DiffInfo.window_count: Option<u64>
+field PatchOptions.allow_unverified: bool
+field PatchOptions.fsync: bool
+field PatchOptions.memory_budget: usize
+field PatchOptions.threads: usize
+fn DiffInfo::new(format: DiffFormat) -> Self
+fn HDiff::apply(&mut self) -> bool
+fn HDiff::info(&self) -> crate::Result<DiffInfo>
+fn HDiff::new(source_path: impl Into<PathBuf>, diff_path: impl Into<PathBuf>, dest_path: impl Into<PathBuf>) -> Self
+fn HDiff::try_apply(&self) -> crate::Result<()>
+fn HDiff::with_options(mut self, options: PatchOptions) -> Self
+fn KrDiff::apply(&mut self) -> bool
+fn KrDiff::create(&mut self) -> bool
+fn KrDiff::info(&self) -> crate::Result<DiffInfo>
+fn KrDiff::new(source_path: impl Into<PathBuf>, diff_path: impl Into<PathBuf>, dest_path: impl Into<PathBuf>) -> Self
+fn KrDiff::try_apply(&self) -> crate::Result<()>
+fn KrDiff::try_create(&self) -> crate::Result<()>
+fn KrDiff::with_options(mut self, options: PatchOptions) -> Self
+fn PatchOptions::auto() -> Self
+fn PatchOptions::pipeline(&self, buf_size: usize) -> PipelineConfig
+fn PatchOptions::single_threaded() -> Self
+fn PatchOptions::with_allow_unverified(mut self, allow: bool) -> Self
+fn PatchOptions::with_fsync(mut self, fsync: bool) -> Self
+fn PatchOptions::with_memory_budget(mut self, bytes: usize) -> Self
+fn PatchOptions::with_threads(mut self, threads: usize) -> Self
+fn Patcher::apply(&self) -> Result<()>
+fn Patcher::detect(diff: impl AsRef<Path>) -> Result<DiffFormat>
+fn Patcher::diff_path(&self) -> &Path
+fn Patcher::info(&self) -> Result<DiffInfo>
+fn Patcher::open(source: impl Into<PathBuf>, diff: impl Into<PathBuf>, dest: impl Into<PathBuf>) -> Result<Self>
+fn Patcher::with_options(mut self, options: PatchOptions) -> Self
+struct DiffInfo [non_exhaustive]
+struct HDiff
+struct KrDiff
+struct PatchOptions [non_exhaustive]
+struct Patcher
+variant DiffFormat::HDiff13
+variant DiffFormat::HDiffSf20
+variant DiffFormat::HDiffW26
+variant DiffFormat::KrDiff
+variant Error::ChecksumMismatch
+variant Error::InvalidPatch
+variant Error::Io
+variant Error::LimitExceeded
+variant Error::SizeMismatch
+variant Error::UnsafePath
+variant Error::Unsupported

@@ -1,0 +1,50 @@
+[package]
+name = "ichigo-patcher"
+description = "Modular, hardened Rust patcher for HDiffPatch formats (HDIFF13/19, SF20, W26) and KrDiff"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["hdiffpatch", "patch", "diff", "binary", "update"]
+categories = ["compression", "filesystem"]
+
+[features]
+default = ["full"]
+# Everything on. Disable `default-features` and pick only what you need to shrink the build.
+full = ["krdiff", "krdiff-create", "codec-all", "hash-all"]
+
+# Formats
+krdiff = []                              # KrDiff (Kuro) directory patches
+krdiff-create = ["krdiff", "codec-zstd"] # ...and building them (written with zstd)
+
+# Compression codecs
+codec-all = ["codec-zstd", "codec-zlib", "codec-bzip2", "codec-lzma"]
+codec-zstd = ["dep:zstd"]
+codec-zlib = ["dep:flate2"]
+codec-bzip2 = ["dep:bzip2"]
+codec-lzma = ["dep:liblzma"]             # lzma + lzma2
+
+# Checksums (adler/fadler/crc32 are always available: they are tiny)
+hash-all = ["hash-md5", "hash-sha", "hash-blake3", "hash-xxh3"]
+hash-md5 = [ "dep:digest"]
+hash-sha = ["dep:sha1", "dep:sha2", "dep:digest"]
+hash-blake3 = ["dep:blake3"]
+hash-xxh3 = ["dep:xxhash-rust"]
+
+[dependencies]
+crc32fast = "1.5.0"
+blake3 = { version = "1.8.5", optional = true }
+bzip2 = { version = "0.6.1", optional = true }
+digest = { version = "0.11.3", optional = true }
+flate2 = { version = "1.1.9", optional = true }
+liblzma = { version = "0.4.7", optional = true }
+sha1 = { version = "0.11.0", optional = true }
+sha2 = { version = "0.11.0", optional = true }
+xxhash-rust = { version = "0.8.18", features = ["xxh3"], optional = true }
+zstd = { version = "0.13.3", optional = true }
+md-5 = "0.11.0"
+
+[lints.rust]
+unsafe_code = "forbid"
